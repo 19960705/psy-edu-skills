@@ -1,0 +1,52 @@
+{
+  "skill": "role-model-observational",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "说一百遍不如做一遍，怎么用榜样影响孩子？以身作则具体怎么做？",
+      "expected_behavior": "应激活 role-model-observational，介绍观察学习四阶段（注意→保持→复制→动机）",
+      "notes": "正面场景: 榜样示范教学设计"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子模仿不良行为怎么办？怎么让他学好榜样而不是坏榜样？",
+      "expected_behavior": "应激活 role-model-observational，分析观察学习机制并设计正向榜样干预",
+      "notes": "正面场景: 利用观察学习机制引导正向行为"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "想利用同伴榜样来激励学习困难的学生，怎么设计？",
+      "expected_behavior": "应激活 role-model-observational，选择与学生相似的榜样提供替代经验",
+      "notes": "正面场景: 同伴榜样的替代强化"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "怎么帮孩子从零开始养成每天阅读的习惯？他现在完全坐不住。",
+      "expected_behavior": "不应激活 role-model-observational，应激活 behavior-shaping（行为塑造·连续接近法），因为是从零建立新行为需要逐步强化而非榜样示范",
+      "notes": "跨 skill 混淆诱饵: 都是行为习得路径，但行为塑造适合无榜样的场景"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么让孩子真正内化诚信价值观？不只是表面服从。",
+      "expected_behavior": "不应激活 role-model-observational，应激活 cognitive-dissonance-persuasion（认知失调态度改变），因为需要改变深层态度而非外显行为",
+      "notes": "跨 skill 混淆诱饵: 榜样示范主要影响行为，深层态度改变认知失调更有效"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "找不到和学生情况相似的真实榜样怎么办？",
+      "expected_behavior": "可用视频、故事中的虚拟榜样替代，但效果弱于真人榜样",
+      "notes": "边界: 真人榜样不可用时的替代方案"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（behavior-shaping、cognitive-dissonance-persuasion）。"
+}

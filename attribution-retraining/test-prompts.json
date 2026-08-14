@@ -1,0 +1,52 @@
+{
+  "skill": "attribution-retraining",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子反复考砸后总说'我就是笨'，已经破罐子破摔了，怎么都不愿尝试难题。",
+      "expected_behavior": "应激活 attribution-retraining，用说服、讨论、示范、强化矫正四方法纠正消极归因",
+      "notes": "正面场景: 消极归因固化+习得性无助"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "学生一遇到难题就放弃，只挑简单的题目做，是不是习得性无助？",
+      "expected_behavior": "应激活 attribution-retraining，诊断归因模式并选择干预方法",
+      "notes": "正面场景: 逃避挑战的习得性无助信号"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么鼓励都没用，孩子已经认定自己学不好数学了，有什么办法扭转？",
+      "expected_behavior": "应激活 attribution-retraining，将归因从能力不足转向努力不够或策略不当",
+      "notes": "正面场景: 消极归因需要系统矫正"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子总说'我不行'，对学习没信心，但还没到破罐子破摔的程度。",
+      "expected_behavior": "不应激活 attribution-retraining，应激活 self-efficacy-boost（自我效能感），因为尚未形成固定消极归因模式，只是信心不足",
+      "notes": "跨 skill 混淆诱饵: 都涉及信心问题，但归因训练针对已固化的消极归因"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子考了100分，我该怎么表扬他？夸聪明好还是夸努力好？",
+      "expected_behavior": "不应激活 attribution-retraining，应激活 praise-effort-not-ability（表扬努力非聪明），因为问题是日常表扬策略而非归因矫正",
+      "notes": "跨 skill 混淆诱饵: 都涉及能力归因，但表扬是预防性的日常反馈"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子说'我就是笨'，但其实他成绩还不错，只是偶尔一次没考好。",
+      "expected_behavior": "需判断是真正的消极归因还是临时的情绪发泄，如果是临时情绪可能只需自我效能感提升而非系统归因训练",
+      "notes": "边界: 区分临时情绪与固化归因"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（self-efficacy-boost、praise-effort-not-ability）。"
+}

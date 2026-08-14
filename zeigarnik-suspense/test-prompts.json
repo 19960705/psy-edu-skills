@@ -1,0 +1,52 @@
+{
+  "skill": "zeigarnik-suspense",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么设计一堂让学生课后还想的课？我讲得很完整，但学生下课就忘了。",
+      "expected_behavior": "应激活 zeigarnik-suspense，指出满堂灌的问题并建议课堂留白和悬念设计",
+      "notes": "正面场景: 课堂记忆保持设计"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "课堂留白怎么设计？在哪个环节停住比较好？",
+      "expected_behavior": "应激活 zeigarnik-suspense，提供悬念式结尾、认知冲突式、开放问题式等留白方案",
+      "notes": "正面场景: 留白教学的具体操作"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "满堂灌效果不好，45分钟讲满了学生反而记不住，有什么改进办法？",
+      "expected_behavior": "应激活 zeigarnik-suspense，解释张力在完成瞬间解除的机制",
+      "notes": "正面场景: 满堂灌的反面教训"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生反映背了就忘，昨天背的单词今天就记不清了，怎么帮他长期记住？",
+      "expected_behavior": "不应激活 zeigarnik-suspense，应激活 spaced-review（间隔复习），因为问题是长期记忆保持的复习节奏而非课堂心理张力",
+      "notes": "跨 skill 混淆诱饵: 都涉及记忆保持，但间隔复习解决课后巩固节奏"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "讲新概念学生听不懂，怎么在新旧知识之间搭桥？",
+      "expected_behavior": "不应激活 zeigarnik-suspense，应激活 advance-organizer-teaching（先行组织者），因为问题是理解困难而非记忆保持",
+      "notes": "跨 skill 混淆诱饵: 都涉及教学设计，但先行组织者解决理解问题"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "安全操作规范这种必须当堂掌握的内容，也能用留白吗？",
+      "expected_behavior": "安全规范类内容不能留悬念，必须讲透。蔡加尼克效应不适用于必须当堂掌握的核心知识",
+      "notes": "边界: 必须讲透的内容不适用悬念教学"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（spaced-review、advance-organizer-teaching）。"
+}

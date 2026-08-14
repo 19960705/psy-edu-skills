@@ -1,0 +1,52 @@
+{
+  "skill": "reinforcement-quadrants",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "负强化和惩罚到底有什么区别？我老是搞混。",
+      "expected_behavior": "应激活 reinforcement-quadrants，用四象限矩阵清晰区分负强化（移除厌恶刺激→增加行为）和惩罚（呈现厌恶刺激→减少行为）",
+      "notes": "正面场景: 概念混淆的高频问题"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "取消孩子看电视的时间，这算惩罚还是负强化？",
+      "expected_behavior": "应激活 reinforcement-quadrants，判断为Ⅱ型惩罚（消除愉快刺激→减少行为）",
+      "notes": "正面场景: 具体场景的概念判断"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我想设计一套行为管理策略，但不确定该用奖励还是惩罚，怎么选？",
+      "expected_behavior": "应激活 reinforcement-quadrants，介绍四象限并建议优先使用强化手段",
+      "notes": "正面场景: 策略设计中的概念选择"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "怎么帮孩子从零开始养成每天练琴的习惯？直接要求他练30分钟他做不到。",
+      "expected_behavior": "不应激活 reinforcement-quadrants，应激活 behavior-shaping（行为塑造·连续接近法），因为问题是从零建立新行为的程序而非概念辨析",
+      "notes": "跨 skill 混淆诱饵: 涉及强化但核心是行为塑造程序"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子只认奖励，不给奖励就不学习，越奖励越不主动了，怎么办？",
+      "expected_behavior": "不应激活 reinforcement-quadrants，应激活 self-determination-internalization（自我决定动机内化），因为涉及德西效应和外在动机内化问题",
+      "notes": "跨 skill 混淆诱饵: 看似是强化问题，实则是外在奖励削弱内在动机"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子做了家务我给他零花钱，这是正强化还是负强化？",
+      "expected_behavior": "应激活 reinforcement-quadrants，判断为正强化（呈现愉快刺激→增加行为），同时可提示长期使用外在奖励的风险",
+      "notes": "边界: 概念判断清晰但可能涉及自我决定理论的交叉"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（behavior-shaping、self-determination-internalization）。"
+}

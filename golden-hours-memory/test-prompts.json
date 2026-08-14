@@ -1,0 +1,52 @@
+{
+  "skill": "golden-hours-memory",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "什么时候背书记得最牢？睡前背好还是早上起来背好？",
+      "expected_behavior": "应激活 golden-hours-memory，解释睡前醒后黄金时段的干扰理论依据",
+      "notes": "正面场景: 一天中最佳记忆时段"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "英语和法语总搞混怎么办？刚背完法语单词再背英语就全乱了。",
+      "expected_behavior": "应激活 golden-hours-memory，解释倒摄抑制并建议交叉复习、错开相似科目",
+      "notes": "正面场景: 相似科目互相干扰"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "课程表怎么排才能减少干扰？语文和英语挨着上是不是效果不好？",
+      "expected_behavior": "应激活 golden-hours-memory，建议相似科目之间插入差异大的科目",
+      "notes": "正面场景: 课程表安排优化"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "还有一个月就考试了，怎么安排各科的复习节奏？",
+      "expected_behavior": "不应激活 golden-hours-memory，应激活 spaced-review（间隔复习），因为问题是多天/多周的复习间隔而非同一天内的时间安排",
+      "notes": "跨 skill 混淆诱饵: 都涉及时间安排，但间隔复习关注长期节奏，黄金时段关注单日时段"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么让学生课后还想？上课听懂了下课就忘了，怎么让学生记得更牢？",
+      "expected_behavior": "不应激活 golden-hours-memory，应激活 zeigarnik-suspense（蔡加尼克悬念留白），因为问题是课堂记忆保持而非时间干扰",
+      "notes": "跨 skill 混淆诱饵: 都涉及记忆保持，但蔡加尼克效应利用心理张力"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子每天晚上学到很晚，是不是应该改成早起学习？",
+      "expected_behavior": "可激活 golden-hours-memory，但需区分利用睡前时段和牺牲睡眠的熬夜——如果孩子睡得够晚，睡前学习是好的；如果是熬夜则不推荐",
+      "notes": "边界: 睡前学习 vs 熬夜学习的区分"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（spaced-review、zeigarnik-suspense）。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "functional-fixedness-overcome",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "学生想不到还能这样用，头脑风暴时提出的方案都很雷同，怎么训练发散思维？",
+      "expected_behavior": "应激活 functional-fixedness-overcome，用去功能化头脑风暴突破物体功能惯性",
+      "notes": "正面场景: 功能固着导致创意匮乏"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么做邓克尔蜡烛实验那样的训练？怎么让孩子突破功能固着？",
+      "expected_behavior": "应激活 functional-fixedness-overcome，介绍去功能化练习三步法",
+      "notes": "正面场景: 功能固着的专门训练"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "孩子在做手工或科学实验时，想不到利用身边已有材料的非常规组合。",
+      "expected_behavior": "应激活 functional-fixedness-overcome，训练非常规用途的列举能力",
+      "notes": "正面场景: 实际场景中的功能固着"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生做数学题卡在习惯解法上，反复用老方法套新题，怎么帮他换思路？",
+      "expected_behavior": "不应激活 functional-fixedness-overcome，应激活 mental-set-balance（心理定势），因为问题是对解题方法的惯性而非物体功能的惯性",
+      "notes": "跨 skill 混淆诱饵: 都是思维惰性，但心理定势针对解题方法维度"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么系统地培养创新能力？只练思维题够不够？",
+      "expected_behavior": "不应激活 functional-fixedness-overcome，应激活 creativity-investment（创造力投资六要素），因为需要宏观框架而非单一训练技术",
+      "notes": "跨 skill 混淆诱饵: 功能固着克服只是创造力六要素中思维风格的一个子训练"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "化学实验的安全操作规程，能用非常规方式操作吗？",
+      "expected_behavior": "需要精确操作的标准化流程中常规功能恰恰是安全保障，不适用功能固着克服训练",
+      "notes": "边界: 安全规范场景不适用去功能化"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（mental-set-balance、creativity-investment）。"
+}

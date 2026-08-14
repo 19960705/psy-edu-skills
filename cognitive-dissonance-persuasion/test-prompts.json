@@ -1,0 +1,52 @@
+{
+  "skill": "cognitive-dissonance-persuasion",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么让学生真正认可规则而不是表面服从？说教没用，他嘴上答应但不执行。",
+      "expected_behavior": "应激活 cognitive-dissonance-persuasion，用制造适度不一致+限制外部理由+行为先行来内化态度",
+      "notes": "正面场景: 表面服从→态度内化"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子明明做错了，却死活不肯承认，还找各种理由为自己开脱，怎么让他真正认识到错误？",
+      "expected_behavior": "应激活 cognitive-dissonance-persuasion，利用认知失调原理：通过行为与认知的不一致，促使孩子反思并改变态度，而非说教",
+      "notes": "正面场景：自我辩护/态度顽固（认知失调的独特触发域，与 self-determination 无重叠）"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么让孩子内化诚信价值观？不只是怕被抓才不作弊，而是真心觉得不该作弊。",
+      "expected_behavior": "应激活 cognitive-dissonance-persuasion，设计行为先行的情境让学生从内部找理由",
+      "notes": "正面场景: 价值观内化"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "怎么设计道德两难讨论课？想用海因茨偷药的故事提升学生的道德推理水平。",
+      "expected_behavior": "不应激活 cognitive-dissonance-persuasion，应激活 moral-dilemma-discussion（道德两难讨论法），因为问题专门针对道德推理的阶段提升",
+      "notes": "跨 skill 混淆诱饵: 都涉及态度改变，但道德两难有严格的阶段适配规则"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子做任何事都要先问'有什么奖励'，怎么培养他的内在动机？",
+      "expected_behavior": "不应激活 cognitive-dissonance-persuasion，应激活 self-determination-internalization（自我决定动机内化），因为问题是外在动机内化的连续体而非态度改变机制",
+      "notes": "跨 skill 混淆诱饵: 都涉及从外在转向内在，但自我决定理论有系统的需要满足框架"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "用认知失调改变学生态度，这算不算心理操控？有没有伦理边界？",
+      "expected_behavior": "可以激活 cognitive-dissonance-persuasion 讨论伦理边界——制造认知失调本质上涉及心理操控，需要在教育场景中把握度",
+      "notes": "边界: 教育中使用心理策略的伦理问题"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（moral-dilemma-discussion、self-determination-internalization）。"
+}

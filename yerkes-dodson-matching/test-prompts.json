@@ -1,0 +1,52 @@
+{
+  "skill": "yerkes-dodson-matching",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "大考前孩子焦虑到失眠，我该不该继续给他加油打气？还是让他放松？",
+      "expected_behavior": "应激活 yerkes-dodson-matching，根据困难任务需要偏低动机的原则建议减压",
+      "notes": "正面场景: 考前压力调节的典型困惑"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子模拟考试失利后加倍努力，结果越努力成绩越差，这是怎么回事？",
+      "expected_behavior": "应激活 yerkes-dodson-matching，解释动机过强导致倒U曲线下降端",
+      "notes": "正面场景: 动机过强反效果的典型案例"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "是不是压力越大成绩越好？怎么帮孩子找到最佳的考试状态？",
+      "expected_behavior": "应激活 yerkes-dodson-matching，纠正越强越好的误解并介绍倒U曲线",
+      "notes": "正面场景: 动机与表现关系的常见误解"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子总说'我不行''我肯定考不好'，对学习完全没信心。",
+      "expected_behavior": "不应激活 yerkes-dodson-matching，应激活 self-efficacy-boost（自我效能感），因为问题是能力信心不足而非动机水平不当",
+      "notes": "跨 skill 混淆诱饵: 都涉及考试表现，但机制不同（信心 vs 压力）"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子一考试就手抖冒汗、大脑空白，平时作业做得好好的。",
+      "expected_behavior": "不应激活 yerkes-dodson-matching，应激活 systematic-desensitization（系统脱敏），因为焦虑已形成条件反射需要脱敏干预",
+      "notes": "跨 skill 混淆诱饵: 都涉及考试焦虑，但已固化为条件反应用脱敏更合适"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子马上要参加一个简单的背诵测试，但他完全不在乎，一点压力都没有。",
+      "expected_behavior": "简单任务+低动机，应激活 yerkes-dodson-matching 建议适当提高动机水平",
+      "notes": "边界: 简单任务需要高动机的反直觉场景"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（self-efficacy-boost、systematic-desensitization）。"
+}

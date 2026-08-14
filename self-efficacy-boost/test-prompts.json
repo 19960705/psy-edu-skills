@@ -1,0 +1,52 @@
+{
+  "skill": "self-efficacy-boost",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子平时数学成绩挺好的，但一到大考就发挥失常，看到难题就心里发慌，怎么办？",
+      "expected_behavior": "应激活 self-efficacy-boost，诊断效能感来源缺口并设计针对性提升方案",
+      "notes": "正面场景: 能力强但考试发挥失常"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子总说'我不行''我学不会英语'，一遇到难题就放弃，怎么帮他建立学习信心？",
+      "expected_behavior": "应激活 self-efficacy-boost，通过直接经验、替代经验等来源提升效能感",
+      "notes": "正面场景: 自我否定、缺乏学习信心"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么鼓励学生才有效？我经常说'你能行'，但好像没什么用。",
+      "expected_behavior": "应激活 self-efficacy-boost，指出言语说服的局限性，建议结合直接经验等更有力的来源",
+      "notes": "正面场景: 寻求有效的鼓励策略"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "大考前孩子焦虑到失眠，我该不该再给他加油鼓劲？还是让他放松一下？",
+      "expected_behavior": "不应激活 self-efficacy-boost，应激活 yerkes-dodson-matching（动机-难度匹配），因为问题焦点是压力水平与任务难度的匹配而非能力信心",
+      "notes": "跨 skill 混淆诱饵: 考试发挥失常，但原因是压力过大而非信心不足"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子反复考砸后说'我就是笨'，已经破罐子破摔了，怎么办？",
+      "expected_behavior": "不应激活 self-efficacy-boost，应激活 attribution-retraining（归因训练），因为已形成消极归因模式需先矫正归因",
+      "notes": "跨 skill 混淆诱饵: 看似信心问题，实则是归因模式固化"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子对学习没信心，但主要是因为基础太差，很多知识点都没掌握。",
+      "expected_behavior": "能力确实不足时提升效能感不能替代能力培养，应先补能力再建信心，或两者并行",
+      "notes": "边界: 区分信心不足与能力不足"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（yerkes-dodson-matching、attribution-retraining）。"
+}

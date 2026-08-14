@@ -1,0 +1,52 @@
+{
+  "skill": "self-determination-internalization",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子只认奖励，做什么都要先问'有什么好处'，怎么培养他的内在动机？",
+      "expected_behavior": "应激活 self-determination-internalization，诊断动机类型并满足三种基本心理需要",
+      "notes": "正面场景: 外在动机主导→内在动机培养"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "越奖励孩子越不主动，一撤销奖励就不学了，是不是德西效应？",
+      "expected_behavior": "应激活 self-determination-internalization，解释德西效应并建议满足自主、胜任、归属需要",
+      "notes": "正面场景: 德西效应的诊断与干预"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么把'要我学'变成'我要学'？学生只为分数学习，考完就忘。",
+      "expected_behavior": "应激活 self-determination-internalization，通过内化连续体逐步将外在动机转化为内在动机",
+      "notes": "正面场景: 学习动机的内化转型"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "负强化和惩罚有什么区别？取消零花钱算哪种？",
+      "expected_behavior": "不应激活 self-determination-internalization，应激活 reinforcement-quadrants（强化四象限），因为问题是行为主义概念辨析而非动机内化",
+      "notes": "跨 skill 混淆诱饵: 都涉及外在奖励，但强化四象限是行为主义概念辨析"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么帮孩子从零开始养成每天阅读的习惯？他现在完全不看书。",
+      "expected_behavior": "不应激活 self-determination-internalization，应激活 behavior-shaping（行为塑造），因为是从零建立新行为需要外在强化而非动机内化",
+      "notes": "跨 skill 混淆诱饵: 都涉及动机，但行为塑造适合习惯养成初期"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子对钢琴本来有兴趣，但上了考级班后越来越讨厌了，还能挽救吗？",
+      "expected_behavior": "可以激活 self-determination-internalization，分析考级如何通过控制性环境损害了自主感，建议恢复自主支持性环境",
+      "notes": "边界: 内在兴趣被外在压力破坏的挽救"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（reinforcement-quadrants、behavior-shaping）。"
+}

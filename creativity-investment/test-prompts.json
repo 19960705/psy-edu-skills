@@ -1,0 +1,52 @@
+{
+  "skill": "creativity-investment",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子很聪明但没有创造力，怎么系统地培养创新能力？只练思维题够不够？",
+      "expected_behavior": "应激活 creativity-investment，用六要素框架诊断创造力瓶颈",
+      "notes": "正面场景: 创造力培养的全面性评估"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "创造力到底由什么决定？怎么判断创造力培养方案是否全面？",
+      "expected_behavior": "应激活 creativity-investment，介绍智力、知识、思维风格、人格、动机、环境六要素",
+      "notes": "正面场景: 创造力的系统性分析框架"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "团队安排了很多思维训练课程，但创新能力没明显提升，问题出在哪？",
+      "expected_behavior": "应激活 creativity-investment，用六要素诊断发现思维风格之外的短板（如人格、环境）",
+      "notes": "正面场景: 创造力培养的瓶颈诊断"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生做题时卡在习惯解法上，怎么训练他灵活切换思维？",
+      "expected_behavior": "不应激活 creativity-investment，应激活 mental-set-balance（心理定势），因为问题是具体的思维惯性而非宏观创造力框架",
+      "notes": "跨 skill 混淆诱饵: 创造力投资是宏观框架，心理定势是思维风格维度的子训练"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "想不到砖头还能做什么用，怎么突破功能固着？",
+      "expected_behavior": "不应激活 creativity-investment，应激活 functional-fixedness-overcome（功能固着克服），因为问题是单一认知障碍的具体训练",
+      "notes": "跨 skill 混淆诱饵: 功能固着克服是创造力六要素中思维风格的子训练之一"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "创造力是天生的还是后天培养的？有些孩子好像天生就有创意。",
+      "expected_behavior": "可激活 creativity-investment，用六要素框架解释创造力的可培养维度，但承认先天因素的边界",
+      "notes": "边界: 先天与后天的讨论"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（mental-set-balance、functional-fixedness-overcome）。"
+}

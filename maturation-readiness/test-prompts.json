@@ -1,0 +1,52 @@
+{
+  "skill": "maturation-readiness",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子几岁开始学写字合适？要不要提前教他算术？别的孩子都在学了。",
+      "expected_behavior": "应激活 maturation-readiness，评估成熟度信号并给出教/等建议",
+      "notes": "正面场景: 超前教育的时机判断"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子学得慢是不是太早了？还是能力不行？怎么判断？",
+      "expected_behavior": "应激活 maturation-readiness，区分成熟度不足与能力问题",
+      "notes": "正面场景: 学习慢的原因诊断"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "不能让孩子输在起跑线上怎么办？幼儿园要不要教小学内容？",
+      "expected_behavior": "应激活 maturation-readiness，用双生子爬梯实验警示超前教育的风险",
+      "notes": "正面场景: 教育焦虑的科学回应"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子已经能理解基本概念了，怎么设计有挑战但不挫败的教学？",
+      "expected_behavior": "不应激活 maturation-readiness，应激活 zpd-scaffolding（支架式教学），因为成熟度已到需要的是教学策略而非等待",
+      "notes": "跨 skill 混淆诱饵: 都涉及教学时机，但支架式教学在成熟就绪后使用"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么帮孩子养成每天阅读的习惯？他现在完全坐不住。",
+      "expected_behavior": "不应激活 maturation-readiness，应激活 behavior-shaping（行为塑造），因为问题是习惯养成而非成熟度判断",
+      "notes": "跨 skill 混淆诱饵: 都涉及儿童发展，但行为塑造关注行为习得程序"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子已经5岁了，同龄人都在学写字了，他还没开始，会不会错过最佳窗口？",
+      "expected_behavior": "可激活 maturation-readiness，评估书写能力的成熟度信号（约5-6岁），若已接近就绪可开始循序渐进",
+      "notes": "边界: 过度等待的风险"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（zpd-scaffolding、behavior-shaping）。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "elaboration-toolbox",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "有什么好的记忆方法？背单词总是记不住，有没有比死记硬背更好的办法？",
+      "expected_behavior": "应激活 elaboration-toolbox，根据材料类型推荐联想法、首字连词法等精细加工策略",
+      "notes": "正面场景: 寻求记忆技巧"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么快速记住这些历史年代？考试要考，但我背了就忘。",
+      "expected_behavior": "应激活 elaboration-toolbox，推荐位置记忆法或联想法等编码策略",
+      "notes": "正面场景: 快速记忆大量信息"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "想在课堂上教学生一些具体可操作的记忆技巧，有什么推荐？",
+      "expected_behavior": "应激活 elaboration-toolbox，介绍六种精细加工策略并根据材料类型匹配",
+      "notes": "正面场景: 教师寻求课堂教学素材"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "背完这些单词后，怎么安排复习时间才能长期记住？",
+      "expected_behavior": "不应激活 elaboration-toolbox，应激活 spaced-review（间隔复习），因为问题是长期保持的时间安排而非编码策略",
+      "notes": "跨 skill 混淆诱饵: 都涉及记忆，但间隔复习解决何时复习，精细加工解决如何编码"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "课程表怎么安排效果最好？英语和语文排在一起会不会互相干扰？",
+      "expected_behavior": "不应激活 elaboration-toolbox，应激活 golden-hours-memory（干扰理论·黄金时段），因为问题是时间安排和科目干扰而非记忆技巧",
+      "notes": "跨 skill 混淆诱饵: 都涉及记忆优化，但干扰理论关注时间安排"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "数学公式怎么记？是理解更重要还是背诵更重要？",
+      "expected_behavior": "如果是理解问题应转向先行组织者或发现学习；如果确实是记忆问题可激活 elaboration-toolbox 推荐生成策略和利用背景知识",
+      "notes": "边界: 记忆 vs 理解的区分"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（spaced-review、golden-hours-memory）。"
+}

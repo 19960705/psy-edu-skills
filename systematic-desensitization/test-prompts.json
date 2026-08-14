@@ -1,0 +1,52 @@
+{
+  "skill": "systematic-desensitization",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子一考试就手抖冒汗、大脑空白，平时学得不错但考试发挥失常，怎么办？",
+      "expected_behavior": "应激活 systematic-desensitization，用三步程序（建立焦虑等级→学会放松→逐级配对）消除焦虑条件反射",
+      "notes": "正面场景: 考试焦虑的条件反射干预"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么克服考试焦虑？有没有办法用放松替代紧张？",
+      "expected_behavior": "应激活 systematic-desensitization，介绍系统脱敏法的放松替代焦虑原理",
+      "notes": "正面场景: 焦虑干预的结构化方法"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "孩子对上台发言有强烈恐惧，一上台就发抖，怎么渐进式脱敏？",
+      "expected_behavior": "应激活 systematic-desensitization，将脱敏程序应用于特定恐惧场景",
+      "notes": "正面场景: 特定恐惧的渐进脱敏"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "大考前孩子焦虑到失眠，该不该继续给他加油？还是让他放松？",
+      "expected_behavior": "不应激活 systematic-desensitization，应激活 yerkes-dodson-matching（动机-难度匹配），因为问题是动机水平调节而非已形成的焦虑条件反射",
+      "notes": "跨 skill 混淆诱饵: 都涉及考试焦虑，但动机匹配是预防性调节"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子总说'我不行''我肯定考不好'，对学习完全没信心。",
+      "expected_behavior": "不应激活 systematic-desensitization，应激活 self-efficacy-boost（自我效能感），因为问题是能力信心不足而非焦虑条件反射",
+      "notes": "跨 skill 混淆诱饵: 都涉及考试表现问题，但效能感处理信念而非生理反应"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子有严重的恐慌发作和PTSD症状，能用系统脱敏吗？",
+      "expected_behavior": "急性精神障碍需要专业心理治疗师介入，系统脱敏不能替代临床治疗",
+      "notes": "边界: 临床症状超出教育心理学范畴"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（yerkes-dodson-matching、self-efficacy-boost）。"
+}

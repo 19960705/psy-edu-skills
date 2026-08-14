@@ -1,0 +1,52 @@
+{
+  "skill": "target-classroom",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "班上学生只关心分数，不关心学到了什么，怎么让课堂从比分数转向比进步？",
+      "expected_behavior": "应激活 target-classroom，用TARGET六维度系统重构课堂动机环境",
+      "notes": "正面场景: 成绩目标导向的课堂改造"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "学生害怕犯错，不敢举手回答问题，课堂参与度很低，怎么改善？",
+      "expected_behavior": "应激活 target-classroom，从R（认可活动）和E（评价）维度入手减少成绩比较",
+      "notes": "正面场景: 课堂安全感和参与度提升"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "TARGET教学模式具体怎么操作？六个维度分别怎么改？",
+      "expected_behavior": "应激活 target-classroom，逐一介绍TASK六个维度的操作方法",
+      "notes": "正面场景: 系统框架的实施指导"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子考了100分该怎么表扬？怎么夸才不会让他以后怕挑战？",
+      "expected_behavior": "不应激活 target-classroom，应激活 praise-effort-not-ability（表扬努力非聪明），因为问题是单次表扬策略而非系统课堂设计",
+      "notes": "跨 skill 混淆诱饵: TARGET的R维度包含表扬，但单点表扬技巧不等于六维度框架"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子只认奖励，越奖励越不主动，怎么让他从'要我学'变成'我要学'？",
+      "expected_behavior": "不应激活 target-classroom，应激活 self-determination-internalization（自我决定动机内化），因为问题是外在动机内化而非课堂结构设计",
+      "notes": "跨 skill 混淆诱饵: 都涉及动机，但自我决定关注个体动机内化机制"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "马上要期末考试了，这个时间点适合开始用TARGET改造课堂吗？",
+      "expected_behavior": "考试冲刺阶段完全消除成绩关注不现实，TARGET适合日常教学的长期改造，不适合短期突击",
+      "notes": "边界: TARGET的适用时机"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（praise-effort-not-ability、self-determination-internalization）。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "praise-effort-not-ability",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子考了100分该怎么表扬？我习惯说'你真聪明'，但听说这样不好？",
+      "expected_behavior": "应激活 praise-effort-not-ability，解释表扬聪明导致成绩目标定向的风险，建议改为表扬努力和策略",
+      "notes": "正面场景: 表扬方式的调整"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子遇到困难就说'我不行''我太笨了'，怎么培养他的成长型思维？",
+      "expected_behavior": "应激活 praise-effort-not-ability，将表扬从能力导向转为过程导向",
+      "notes": "正面场景: 固定型思维的纠正"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "孩子只愿意做能保证成功的事，一有挑战就退缩，怎么改变？",
+      "expected_behavior": "应激活 praise-effort-not-ability，分析表扬聪明导致回避挑战的连锁反应",
+      "notes": "正面场景: 回避挑战与表扬方式的关系"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子反复考砸后说'我就是笨'，已经破罐子破摔了，怎么扭转？",
+      "expected_behavior": "不应激活 praise-effort-not-ability，应激活 attribution-retraining（归因训练），因为已形成消极归因模式需要系统矫正而非日常表扬调整",
+      "notes": "跨 skill 混淆诱饵: 都涉及能力归因，但归因训练针对已固化的消极归因"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么系统改造课堂环境，让学生从比分数转向比进步？",
+      "expected_behavior": "不应激活 praise-effort-not-ability，应激活 target-classroom（TARGET教学模式），因为需要六维度系统框架而非单点表扬技巧",
+      "notes": "跨 skill 混淆诱饵: 表扬努力是TARGET的R维度之一，但系统改造需要完整框架"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子明显没怎么努力就考了高分，这时候怎么表扬？",
+      "expected_behavior": "硬夸'你很努力'会失去可信度，可以夸具体的策略选择或行为改变",
+      "notes": "边界: 虚假表扬的风险"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（attribution-retraining、target-classroom）。"
+}

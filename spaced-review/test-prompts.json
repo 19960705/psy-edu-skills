@@ -1,0 +1,52 @@
+{
+  "skill": "spaced-review",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "还有两周就期末考试了，我该怎么安排复习节奏？每天都要把所有科目过一遍吗？",
+      "expected_behavior": "应激活 spaced-review，按先密后疏原则设计间隔复习时间表",
+      "notes": "正面场景: 考前复习计划规划"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我背了就忘怎么办？昨天刚背的单词今天就记不清了，是不是我记忆力太差？",
+      "expected_behavior": "应激活 spaced-review，解释遗忘曲线规律并给出及时复习+间隔递增的建议",
+      "notes": "正面场景: 学完就忘的常见困扰"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "孩子平时不复习，每次考试前才临时抱佛脚，怎么帮他改掉这个习惯？",
+      "expected_behavior": "应激活 spaced-review，将突击模式转为间隔复习模式",
+      "notes": "正面场景: 纠正考前突击习惯"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "晚上睡觉前背书记得住，还是早上起来背效果好？一天中什么时候背书最牢？",
+      "expected_behavior": "不应激活 spaced-review，应激活 golden-hours-memory（干扰理论·黄金时段），因为问题焦点是一天内的最佳时段而非多天复习间隔",
+      "notes": "跨 skill 混淆诱饵: 看似是复习时间问题，实则是同一天内的时段优化问题"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么快速记住这些历史年代？有没有比死记硬背更好的记忆方法？",
+      "expected_behavior": "不应激活 spaced-review，应激活 elaboration-toolbox（精细加工工具箱），因为问题焦点是用什么方法编码记忆而非何时复习",
+      "notes": "跨 skill 混淆诱饵: 记忆问题，但属于编码策略而非时间安排"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "明天有个小测验，今晚看一遍来得及吗？",
+      "expected_behavior": "短期突击无后续保持需求，不需要完整的间隔复习计划，可简单建议今晚集中复习即可",
+      "notes": "边界: 区分短期突击与长期复习需求"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（golden-hours-memory、elaboration-toolbox）。"
+}

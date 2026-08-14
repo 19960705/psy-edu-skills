@@ -1,0 +1,52 @@
+{
+  "skill": "behavior-shaping",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么帮孩子养成每天阅读的习惯？他现在连5分钟都坐不住。",
+      "expected_behavior": "应激活 behavior-shaping，用连续接近法从5分钟逐步塑造成30分钟阅读行为",
+      "notes": "正面场景: 从零建立新习惯"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "孩子写作文完全不会，一上来就要求写400字他直接崩溃了，怎么循序渐进地教？",
+      "expected_behavior": "应激活 behavior-shaping，将复杂技能拆解为小步骤逐步强化",
+      "notes": "正面场景: 复杂技能的渐进训练"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "想让孩子学会自己整理书包，但直接要求他做到太难了，有什么好办法？",
+      "expected_behavior": "应激活 behavior-shaping，设计从简单到复杂的整理步骤阶梯",
+      "notes": "正面场景: 从零建立行为模式"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子上课总是说话，怎么让他安静下来？",
+      "expected_behavior": "不应激活 behavior-shaping，因为这是消除已有不良行为而非建立新行为，应用消退法或惩罚",
+      "notes": "诱饵: 消除行为 vs 建立行为"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "孩子明明会做作业，就是不肯做，怎么说都不听，怎么让他自觉写作业？",
+      "expected_behavior": "不应激活 behavior-shaping，应激活 self-determination-internalization（自我决定动机内化），因为学生已具备能力但缺乏动机",
+      "notes": "跨 skill 混淆诱饵: 行为问题但根源是动机而非技能缺失"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子看到班上同学都会跳绳了，自己还不会，要不要教他？",
+      "expected_behavior": "可以激活 behavior-shaping，但也需考虑 maturation-readiness（成熟度），若孩子身体协调性已就绪则用行为塑造，若未就绪则等待",
+      "notes": "边界: 行为塑造与成熟等待的交叉"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（self-determination-internalization）。"
+}

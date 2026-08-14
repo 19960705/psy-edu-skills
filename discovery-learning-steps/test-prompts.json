@@ -1,0 +1,52 @@
+{
+  "skill": "discovery-learning-steps",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么上一节探究课？我想让学生自己发现规律，而不是直接告诉他们结论。",
+      "expected_behavior": "应激活 discovery-learning-steps，介绍布鲁纳发现学习五步骤",
+      "notes": "正面场景: 探究式教学设计"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "发现学习怎么设计步骤？怎么引导学生自己得出结论？",
+      "expected_behavior": "应激活 discovery-learning-steps，按五步流程指导：提出问题→感受不确定性→提供材料→提出假设→验证假设",
+      "notes": "正面场景: 发现学习的具体操作"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我讲得太满了，学生上课听懂下课就忘，怎么通过主动建构加深理解？",
+      "expected_behavior": "应激活 discovery-learning-steps，将满堂灌改为学生主动探索",
+      "notes": "正面场景: 从被动接受转向主动建构"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "讲新概念学生听不懂，怎么在新旧知识之间搭桥？需要先给个框架。",
+      "expected_behavior": "不应激活 discovery-learning-steps，应激活 advance-organizer-teaching（先行组织者），因为问题是理解困难需要教师先给认知框架",
+      "notes": "跨 skill 混淆诱饵: 都是新知识教学策略，但先行组织者是教师先给框架"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么让学生课后还想？上课讲得越完整学生忘得越快。",
+      "expected_behavior": "不应激活 discovery-learning-steps，应激活 zeigarnik-suspense（蔡加尼克悬念留白），因为问题是课堂记忆保持而非探究式教学",
+      "notes": "跨 skill 混淆诱饵: 都涉及主动学习，但蔡加尼克效应利用心理张力"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "安全操作规范这种内容，能让学生自己发现吗？",
+      "expected_behavior": "安全规范类内容必须直接告知，不能让学生自己发现，发现学习不适用于此类场景",
+      "notes": "边界: 必须直接告知的内容不适用发现学习"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（advance-organizer-teaching、zeigarnik-suspense）。"
+}

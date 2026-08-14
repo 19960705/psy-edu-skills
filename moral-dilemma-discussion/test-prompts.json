@@ -1,0 +1,52 @@
+{
+  "skill": "moral-dilemma-discussion",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "怎么提升学生的道德推理水平？我不想只是告诉他们什么是对什么是错。",
+      "expected_behavior": "应激活 moral-dilemma-discussion，用道德两难故事引发认知冲突，用高一级推理引导",
+      "notes": "正面场景: 道德教育从灌输转向引导"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "学生嘴上说一套做一套，道德认知没有内化为行为，怎么设计德育活动？",
+      "expected_behavior": "应激活 moral-dilemma-discussion，通过两难讨论促进道德推理阶段提升",
+      "notes": "正面场景: 知行不一的德育困境"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "海因茨偷药的故事怎么用在课堂上？怎么引导学生讨论？",
+      "expected_behavior": "应激活 moral-dilemma-discussion，介绍柯尔伯格三水平六阶段和高一级引导原则",
+      "notes": "正面场景: 经典道德两难素材的教学应用"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生对班规校纪表面服从内心不服，怎么让他真正认可规则？",
+      "expected_behavior": "不应激活 moral-dilemma-discussion，应激活 cognitive-dissonance-persuasion（认知失调态度改变），因为问题是非道德领域的一般态度改变而非道德推理提升",
+      "notes": "跨 skill 混淆诱饵: 都涉及态度/价值观改变，但认知失调适用于非道德领域"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "校园欺凌事件刚发生，怎么处理？",
+      "expected_behavior": "不应激活 moral-dilemma-discussion，紧急品德问题需要先制止和处理，不是讨论两难的时候",
+      "notes": "诱饵: 紧急品德问题不适用两难讨论"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "5岁的孩子能用道德两难讨论法吗？",
+      "expected_behavior": "6岁以下幼儿处于前习俗水平，更适合通过规则训练和奖惩建立基本行为规范，两难讨论超出其认知能力",
+      "notes": "边界: 年龄适用性"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（cognitive-dissonance-persuasion）。"
+}

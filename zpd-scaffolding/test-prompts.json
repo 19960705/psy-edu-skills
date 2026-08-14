@@ -1,0 +1,52 @@
+{
+  "skill": "zpd-scaffolding",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "辅导孩子作业太难他哭、太易他烦，怎么找到合适的难度？",
+      "expected_behavior": "应激活 zpd-scaffolding，用最近发展区理论定位跳一跳够得着的难度区间",
+      "notes": "正面场景: 辅导作业的难度匹配"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "支架式教学怎么操作？怎么从手把手教过渡到让学生自己学？",
+      "expected_behavior": "应激活 zpd-scaffolding，介绍预热→探索→独立探索三阶段和渐撤支架",
+      "notes": "正面场景: 支架式教学的具体操作"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "学生在某个知识点上卡住了，直接给答案怕他不理解，不给又怕他放弃，怎么办？",
+      "expected_behavior": "应激活 zpd-scaffolding，在ZPD内给予最小必要帮助而非直接给答案",
+      "notes": "正面场景: 介于给答案和不给之间的支架策略"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子才4岁，要不要现在就教他写字？别的孩子都在学了。",
+      "expected_behavior": "不应激活 zpd-scaffolding，应激活 maturation-readiness（成熟等待），因为问题是生理成熟度是否就绪而非教学策略",
+      "notes": "跨 skill 混淆诱饵: 都涉及教学时机，但成熟等待关注生理准备度"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么让学生自己安排学习？他不会管理时间，作业靠催。",
+      "expected_behavior": "不应激活 zpd-scaffolding，应激活 metacognition-loop（元认知三环），因为问题是学习自我管理能力而非难度适配",
+      "notes": "跨 skill 混淆诱饵: 都涉及从扶到放，但元认知是内在管理能力"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "一个班40多个学生水平参差不齐，怎么用支架式教学？",
+      "expected_behavior": "可以激活 zpd-scaffolding，但需承认大班教学的可操作性挑战，建议分层任务设计",
+      "notes": "边界: 支架式教学在大班环境中的适用性"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（maturation-readiness、metacognition-loop）。"
+}

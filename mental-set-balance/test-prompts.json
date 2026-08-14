@@ -1,0 +1,52 @@
+{
+  "skill": "mental-set-balance",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "学生做数学题卡在习惯解法上，反复试都不对，怎么帮他换思路？",
+      "expected_behavior": "应激活 mental-set-balance，判断定势是障碍并用一题多解、逆向思考等方法打破",
+      "notes": "正面场景: 定势阻碍新方法发现"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "怎么打破思维定势？学生总是用老套路，遇到新题型就懵。",
+      "expected_behavior": "应激活 mental-set-balance，介绍变式训练和认知灵活性切换",
+      "notes": "正面场景: 思维定势的克服训练"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "学生在限时测验中反复进行毫无结果的重复思维活动，怎么训练灵活切换？",
+      "expected_behavior": "应激活 mental-set-balance，教学生判断何时用定势、何时破定势",
+      "notes": "正面场景: 考试中的定势阻碍"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生想不到砖头还能做什么用，头脑风暴时提出的方案都很雷同。",
+      "expected_behavior": "不应激活 mental-set-balance，应激活 functional-fixedness-overcome（功能固着克服），因为问题是对物体功能的惯性而非解题方法的惯性",
+      "notes": "跨 skill 混淆诱饵: 都是思维惰性，但功能固着针对物体功能维度"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "遇到一个复杂的项目问题，不知道从哪开始分析，需要系统化的流程。",
+      "expected_behavior": "不应激活 mental-set-balance，应激活 dewey-problem-solving（杜威五阶段），因为问题是面对陌生难题的系统化思维流程",
+      "notes": "跨 skill 混淆诱饵: 都涉及问题解决，但杜威五阶段是通用流程框架"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "学生对这个领域完全没有先备知识，能训练他的心理定势吗？",
+      "expected_behavior": "心理定势的前提是已有知识经验，没有先备知识不存在定势问题，应先建立基础",
+      "notes": "边界: 定势训练需要先备知识作为前提"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（functional-fixedness-overcome、dewey-problem-solving）。"
+}

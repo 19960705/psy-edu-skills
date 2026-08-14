@@ -1,0 +1,52 @@
+{
+  "skill": "metacognition-loop",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "孩子不会管理自己的学习，作业靠催、复习无计划，怎么培养他的自主学习能力？",
+      "expected_behavior": "应激活 metacognition-loop，用计划→监控→调节三环框架训练元认知策略",
+      "notes": "正面场景: 自主学习能力培养"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "学生看起来很努力，每天学到很晚，但成绩就是不提升，问题出在哪？",
+      "expected_behavior": "应激活 metacognition-loop，诊断为缺乏自我监控（不知道自己是否真正理解）",
+      "notes": "正面场景: 假努力现象——缺乏监控"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么让学生学会自己安排学习？我不想一直盯着他。",
+      "expected_behavior": "应激活 metacognition-loop，训练计划→监控→调节的内化能力",
+      "notes": "正面场景: 从外部督促转向内部自我管理"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "孩子遇到一道综合题不知道从哪下手，怎么教他系统地分析问题？",
+      "expected_behavior": "不应激活 metacognition-loop，应激活 dewey-problem-solving（杜威五阶段），因为问题是面对陌生难题的系统化思维流程而非学习自我管理",
+      "notes": "跨 skill 混淆诱饵: 都涉及思维能力，但杜威是问题解决流程，元认知是学习管理"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么安排复习计划？学了就忘，记不住东西。",
+      "expected_behavior": "不应激活 metacognition-loop，应激活 spaced-review（间隔复习），因为问题是复习时间安排而非元认知管理",
+      "notes": "跨 skill 混淆诱饵: 看似是学习管理，实则是具体复习策略"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "孩子连基本的学习习惯都没有，作业都不写，能直接教他元认知吗？",
+      "expected_behavior": "基础习惯都没有时不适合直接训练元认知，应先用 behavior-shaping 建立基础习惯",
+      "notes": "边界: 元认知训练需要基础习惯作为前提"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（dewey-problem-solving、spaced-review）。"
+}

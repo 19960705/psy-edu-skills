@@ -1,0 +1,52 @@
+{
+  "skill": "advance-organizer-teaching",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "讲新概念学生听不懂，觉得新知识没着落，怎么在新旧知识之间搭桥？",
+      "expected_behavior": "应激活 advance-organizer-teaching，提供比新知识更抽象的引导性材料作为认知锚点",
+      "notes": "正面场景: 新旧知识搭桥"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "先行组织者怎么设计？奥苏贝尔的有意义学习怎么用在课堂上？",
+      "expected_behavior": "应激活 advance-organizer-teaching，介绍陈述性组织者和比较性组织者的设计方法",
+      "notes": "正面场景: 先行组织者的具体操作"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "学生把新知识当孤立信息死记硬背，没和已有知识建立联系，怎么改进？",
+      "expected_behavior": "应激活 advance-organizer-teaching，用比较性组织者明确新旧知识的异同",
+      "notes": "正面场景: 建立有意义学习的联系"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "怎么让学生自己发现规律？我不想直接告诉他们结论。",
+      "expected_behavior": "不应激活 advance-organizer-teaching，应激活 discovery-learning-steps（发现学习五步），因为问题是让学生自主探索而非教师提供框架",
+      "notes": "跨 skill 混淆诱饵: 都是新知识教学，但发现学习是学生自己搭框架"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么设计支架式教学？从手把手教过渡到让学生自己学。",
+      "expected_behavior": "不应激活 advance-organizer-teaching，应激活 zpd-scaffolding（支架式教学），因为问题是任务层面的渐撤辅助而非认知结构层面的引导材料",
+      "notes": "跨 skill 混淆诱饵: 都涉及支架/框架，但ZPD是任务层面的持续辅助"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "学生对这个领域已经有丰富的背景知识了，还需要用先行组织者吗？",
+      "expected_behavior": "已有充分先备知识时先行组织者反而冗余，直接讲授即可",
+      "notes": "边界: 先备知识充足时不需要先行组织者"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（discovery-learning-steps、zpd-scaffolding）。"
+}

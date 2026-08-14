@@ -1,0 +1,52 @@
+{
+  "skill": "dewey-problem-solving",
+  "version": "0.1.0",
+  "source_book": "《心理学理论怎么用：教育心理学》 边玉芳、李白璐",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "遇到一道综合题不知道从哪下手，怎么系统地分析这个问题？",
+      "expected_behavior": "应激活 dewey-problem-solving，按五阶段引导：感知→界定→假设→检验→验证",
+      "notes": "正面场景: 面对陌生难题的系统化思维"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "想教学生自己思考，不要直接给答案，有什么结构化的问题解决流程？",
+      "expected_behavior": "应激活 dewey-problem-solving，用杜威五阶段引导探究式学习",
+      "notes": "正面场景: 教学中的问题解决引导"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "孩子一遇到难题就说'我不会'，怎么引导他一步步分析而不是直接告诉他答案？",
+      "expected_behavior": "应激活 dewey-problem-solving，引导从感知困惑到验证结论的完整思维闭环",
+      "notes": "正面场景: 辅导中的引导式问题解决"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "学生不会管理自己的学习，作业靠催、复习无计划，怎么培养自主学习能力？",
+      "expected_behavior": "不应激活 dewey-problem-solving，应激活 metacognition-loop（元认知三环），因为问题是学习自我管理能力而非问题解决流程",
+      "notes": "跨 skill 混淆诱饵: 都涉及思维能力，但元认知是学习过程的自我管理"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "学生在解题时卡在习惯解法上，用老方法套新题，怎么打破思维定势？",
+      "expected_behavior": "不应激活 dewey-problem-solving，应激活 mental-set-balance（心理定势），因为问题是已有经验的惯性而非面对陌生问题",
+      "notes": "跨 skill 混淆诱饵: 都涉及问题解决，但心理定势聚焦经验惯性的判断与切换"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "紧急情况下需要秒级决策，能用杜威五阶段吗？",
+      "expected_behavior": "五阶段是深度思考框架，不适合需要秒级反应的紧急场景",
+      "notes": "边界: 五阶段的时间成本限制"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。should_not_trigger 中包含跨 skill 混淆诱饵（metacognition-loop、mental-set-balance）。"
+}
